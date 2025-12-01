@@ -10,6 +10,25 @@ $ git clone https://github.com/ELO-Lab/PDPTW-ECACO
 $ cd PDPTW-ECACO
 ```
 
+- Install GCC-7 and G++-7 compiler
+
+```
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo apt update
+sudo apt install gcc-7 g++-7
+
+# Set gcc-7 and g++-7 as default
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 70
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 70
+
+```
+
+-  Install Boost library
+```
+sudo apt update
+sudo apt install libboost-all-dev
+```
+
 - Download Li & Lim benchmark in [here](https://www.sintef.no/projectweb/top/pdptw/li-lim-benchmark/)
 
 ## Usage

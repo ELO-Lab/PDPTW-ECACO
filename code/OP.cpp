@@ -690,15 +690,21 @@ int main(int argc, char** argv)
 
     string path_score(argv[2]), path_sol(argv[3]);
     double maxtime = atof(argv[4]);
+	int seed = stoi(argv[5]);
 
 	file_log_score.open(path_score);
 	file_log_sol.open(path_sol);
     par.max_time = maxtime;
-	//par.save_log = true;
-	//par.write_solution = true;
+	par.seed = seed;
+
+	// par.save_log = true;
+	// par.write_solution = true;
+
+	cout << "\nSeed: " << par.seed << endl;
+	cout << "Max Time: " << par.max_time << endl;
 
 	printf("Reading instance from file '%s'.\n", inst_path.c_str());
-	if (data.read_from_file(inst_path.c_str(), Def::INST_SB_FORMAT) == Data::READ_FAIL) {
+	if (data.read_from_file(inst_path.c_str(), Def::INST_LI_LIM_FORMAT) == Data::READ_FAIL) {
 		printf("Failed reading from the file '%s'.\n", inst_path.c_str());
 		return EXIT_FAILURE;
 	}
@@ -1374,7 +1380,7 @@ ResultInfo Algorithm::solve() {
 
 	AGES ages(data, rng, par.ges_max_iter, std::max(ages_pert_size, (size_t)1), par.prob_eval);
 	LNS lns(data, par, rng, par.lns_min_q, std::max(static_cast<size_t>(par.lns_max_mult * data.nreq), (size_t)1), par.lns_min_k, par.lns_max_k, par.lns_lsize, par.lns_max_iter);
-
+	
 
 	double elap_sec = t.elapsed_seconds();
 	double obest = s.cost;
@@ -1398,7 +1404,7 @@ ResultInfo Algorithm::solve() {
 
 		double tb_ges = elap_sec; //time before GES
 		printd(("%li - Best Solution: %.2f\n", iter, sb.cost));
-
+		
 		//log scores
 		file_log_score << elap_sec - rinfo.initial_time << "\t" << iter << "\t" << sb.size() << "\t" << sb.cost << "\t" << Validator::validate_solution(data, sb) << "\n";
 		// log sol
@@ -2064,6 +2070,30 @@ void Perturb::original_perturb(const Data& data, const size_t psize, const doubl
 	//vector<size_t> nr(data.nnod, Def::NO_ROUTE);
 
 	while (perturb < psize) {
+		
+		if (s.size() <= 4)
+		{
+			int num_r = 0;
+			vector<int> n_route;
+			for (int i = 0; i < nr.size(); i++)
+			{
+				if (nr[i] == Def::NO_NODE)
+				{
+					continue;
+				}
+				if (std::find(n_route.begin(),n_route.end(), nr[i]) == n_route.end())
+				{
+					n_route.push_back(nr[i]);
+					num_r++;
+				}
+			}
+
+			if (num_r <= 2)
+			{
+				return;
+			}
+		}
+
 		if (prob(rng) <= prob_shift) Perturb::random_pd_shift(data, s, nr, rng, forb_route);
 		else Perturb::random_pd_swap(data, s, nr, rng, forb_route);
 

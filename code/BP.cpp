@@ -686,17 +686,21 @@ int main(int argc, char** argv)
 
     string path_score(argv[2]), path_sol(argv[3]);
     double maxtime = atof(argv[4]);
+	int seed = stoi(argv[5]);
 
 	file_log_score.open(path_score);
 	file_log_sol.open(path_sol);
     par.max_time = maxtime;
+	par.seed = seed;
 
+	// par.save_log = true;
+	// par.write_solution = true;
 
-	//par.save_log = true;
-	//par.write_solution = true;
+	cout << "\nSeed: " << par.seed << endl;
+	cout << "Max Time: " << par.max_time << endl;
 
 	printf("Reading instance from file '%s'.\n", inst_path.c_str());
-	if (data.read_from_file(inst_path.c_str(), Def::INST_SB_FORMAT) == Data::READ_FAIL) {
+	if (data.read_from_file(inst_path.c_str(), Def::INST_LI_LIM_FORMAT) == Data::READ_FAIL) {
 		printf("Failed reading from the file '%s'.\n", inst_path.c_str());
 		return EXIT_FAILURE;
 	}

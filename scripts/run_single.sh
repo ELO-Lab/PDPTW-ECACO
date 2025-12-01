@@ -56,24 +56,26 @@ else
   exit 1
 fi
 
-# Check required parameters
-if [[ -z "$SEED" || -z "$INPUT_FILE" || -z "$SIZE" || -z "$OUTPUT_FILE" || -z "$ALGORITHM" ]]; then
-  echo "Missing required parameters!"
-  echo "Correct usage:"
-  echo "  ./scripts/run_single.sh --seed 123 --input lc101.txt --size 256 --output results --algorithm BP"
-  exit 1
-fi
-
+echo "Max time: $max_time"
 echo "Seed: $SEED"
 echo "Input file: $INPUT_FILE"
 echo "Size: $SIZE"
 echo "Output: $OUTPUT_FOLDER"
 echo "Algorithm: $ALGORITHM"
+# Check required parameters
+if [[ -z "$SEED" || -z "$INPUT_FILE" || -z "$SIZE" || -z "$OUTPUT_FOLDER" || -z "$ALGORITHM" ]]; then
+  echo "Missing required parameters!"
+  echo "Correct usage:"
+  echo "  ./scripts/run_single.sh --seed 20521888 --input lc101.txt --size 100 --output ./outputs/BP/lr101 --algorithm BP"
+  exit 1
+fi
+
+mkdir -p ./compiled
 # --- Compile the code ---
 if [ "$ALGORITHM" == "BP" ]; then
-  g++ -pthread -Wall -O3 -std=c++11 -DIL_STD -Wno-ignored-attributes ./code/BP.cpp -o ./compiled/ACO_BP
+  g++ -pthread -Wall -O3 -std=c++11 -DIL_STD -Wno-ignored-attributes ./code/BP.cpp -o ./compiled/BP
 elif [ "$ALGORITHM" == "OP" ]; then
-  g++ -pthread -Wall -O3 -std=c++11 -DIL_STD -Wno-ignored-attributes ./code/OP.cpp -o ./compiled/ACO_OP
+  g++ -pthread -Wall -O3 -std=c++11 -DIL_STD -Wno-ignored-attributes ./code/OP.cpp -o ./compiled/OP
 elif [ "$ALGORITHM" == "ACO_BP" ]; then
   g++ -pthread -Wall -O3 -std=c++11 -DIL_STD -Wno-ignored-attributes ./code/ACO_BP.cpp -o ./compiled/ACO_BP
 elif [ "$ALGORITHM" == "ACO_OP" ]; then
@@ -85,7 +87,7 @@ elif [ "$ALGORITHM" == "ECACO_BP" ]; then
 elif [ "$ALGORITHM" == "MS_ALNS" ]; then
   g++ -pthread -Wall -O3 -std=c++11 -DIL_STD -Wno-ignored-attributes ./code/MS_ALNS.cpp -o ./compiled/MS_ALNS
 elif [ "$ALGORITHM" == "AHNS" ]; then
-  g++ -pthread -Wall -O3 -std=c++11 -DIL_STD -Wno-ignored-attributes ./code/AHN.cpp -o ./compiled/AHN
+  g++ -pthread -Wall -O3 -std=c++11 -DIL_STD -Wno-ignored-attributes ./code/AHNS.cpp -o ./compiled/AHNS
 else
   echo "Invalid algorithm: $ALGORITHM"
   exit 1
