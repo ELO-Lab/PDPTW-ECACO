@@ -6,7 +6,7 @@ Thai Khac Nguyen, Nam Hoai Nguyen, Ngoc Hoang Luong
 ## Setup
 - Clone this repo:
 ```
-$ git clone https://github.com/ELO-Lab/PDPTW-ECACO
+$ git clone https://github.com/thainguyen20602/PDPTW-ECACO.git
 $ cd PDPTW-ECACO
 ```
 
